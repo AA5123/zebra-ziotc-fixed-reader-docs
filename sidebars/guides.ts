@@ -124,6 +124,7 @@ const sidebars = {
         'guides/connect-the-reader/connect-to-an-mqtt-broker',
         'guides/connect-the-reader/connect-to-aws-iot-core',
         'guides/connect-the-reader/connect-to-azure-iot-hub',
+        'guides/connect-the-reader/connect-to-an-http-post-server',
         'guides/connect-the-reader/send-data-and-events-over-http-post-tcp-or-websocket',
         'guides/connect-the-reader/configure-batching-and-retention',
         'guides/connect-the-reader/edit-delete-or-view-a-connection',
