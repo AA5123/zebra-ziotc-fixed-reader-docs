@@ -1,0 +1,184 @@
+---
+id: connect-to-tcp-server
+title: "How do I send data and events over TCP?"
+sidebar_label: "TCP Server"
+sidebar_position: 6
+description: "Configure the reader as a TCP server and verify delivery to a TCP client."
+sidebar_custom_props: { emoji: "🛠", card: "Configure the reader as a TCP server and verify delivery to a TCP client." }
+doc_type: how-to
+page_meta:
+  - "Audience: Administrators and integrators"
+  - "Read time: 6 min"
+---
+
+<span id="tcp-server" />
+
+Configure a TCP Server endpoint to send RFID tag observations or management events to an application.
+
+The reader acts as a TCP server and listens for incoming connections on the configured port. Once a client connects, the reader sends data through the established connection.
+
+**Example.** At a warehouse conveyor, an edge application connects to the reader using its IP address and TCP port to receive RFID tag observations for real-time inventory tracking.
+
+![A TCP client initiates a connection to the reader and receives tag observations and reader events](./images/tcp-communication.png)
+
+<p className="figure-caption"><strong>Figure 1:</strong> TCP communication between the reader and application.</p>
+
+:::note
+Configure and publish each interface separately. Complete Steps 1–5 for each interface, then follow [Step 6: Verify TCP Communication](#step-6-verify-tcp-communication).
+:::
+
+## Before You Begin
+
+- Sign in to the [reader web console](../getting-started/discover-access-and-sign-in-to-the-reader.mdx).
+- Obtain the reader's IP address or hostname.
+- Identify an available TCP port on the reader.
+- Confirm that the TCP client can reach the reader and access the configured port.
+- Obtain the required certificates and private key for secure communication, if applicable.
+- Install a TCP client application, such as [Hercules](https://www.hw-group.com/software/hercules-setup-utility), to verify communication.
+
+## Step 1: Select an Interface and Endpoint Type
+
+1. In the reader web console, navigate to the **Endpoint** tab.
+2. Select the interface to configure.
+
+   | Interface | Purpose |
+   |---|---|
+   | **[Tag Data 1 / Tag Data 2](../introduction/ziotc-interfaces.mdx#data-interface)** | Deliver RFID tag observations to an application. |
+   | **[Management Events](../introduction/ziotc-interfaces.mdx#management-events-interface)** | Deliver enabled reader events, such as alarms and heartbeats. |
+
+3. Set **Endpoint Type** to **TCP**.
+4. Enter an **Endpoint Name** and **Endpoint Description**.
+
+   ![Selected interface and endpoint settings](./images/tcp-connection-clear.png)
+
+   <p className="figure-caption"><strong>Figure 2:</strong> TCP endpoint configuration for the selected interface.</p>
+
+For more information about interface responsibilities, see [Interfaces and Endpoints](../introduction/ziotc-interfaces.mdx).
+
+## Step 2: Configure the TCP Connection
+
+Select the **Connections** tab and configure the following settings.
+
+| Field | Description | Example |
+|---|---|---|
+| **Port** | Enter the port on which the reader listens for incoming TCP connections. | `50007` |
+| **Protocol** | Select the protocol required for communication. | TCP or TLS |
+
+![TCP endpoint connection settings showing Port and Protocol](./images/tcp-connection-clear.png)
+
+<p className="figure-caption"><strong>Figure 3:</strong> TCP Server connection settings.</p>
+
+<span id="protocol" />
+
+### Protocol Selection
+
+| Protocol | Description |
+|---|---|
+| **TCP** | Unencrypted TCP communication. |
+| **TLS** | TLS-encrypted TCP communication. |
+
+For TLS communication, configure the applicable certificates as described in [Step 3: Configure Certificates](#step-3-configure-certificates).
+
+:::note
+The TCP client initiates the connection using the reader's IP address and configured port. You do not need to configure the client's IP address on the reader.
+:::
+
+<span id="tcp-step-3-configure-certificates" />
+
+## Step 3: Configure Certificates
+
+If **Protocol** is set to **TLS**, configure the server certificate and private key on the reader. If client certificate authentication is required, also configure client certificate verification.
+
+For configuration instructions, see [Configure Certificates](./configure-certificates.mdx#step-2-configure-the-certificate-and-private-key).
+
+If **Protocol** is set to **TCP**, proceed to [Step 4: Configure Batching and Retention](#step-4-configure-batching-and-retention).
+
+<span id="tcp-step-4-configure-batching-and-retention" />
+
+## Step 4: Configure Batching and Retention
+
+Configure batching and retention settings based on your application's data delivery requirements.
+
+If the **Batching and Retention** tab is available, follow [Configure Batching and Retention](./configure-batching-and-retention.mdx).
+
+Otherwise, proceed to [Step 5: Preview and Publish](#step-5-preview-and-publish).
+
+## Step 5: Preview and Publish
+
+1. Select **Preview** and review the endpoint configuration.
+2. Select **Publish** to apply the configuration.
+3. Review the interface status and any reported errors.
+
+Repeat Steps 1–5 for each additional interface.
+
+## Step 6: Verify TCP Communication
+
+Use [Hercules](https://www.hw-group.com/software/hercules-setup-utility) to test TCP data delivery using an unencrypted connection in a controlled test environment.
+
+### Connect to the Reader
+
+1. Select the interface to test.
+2. Set **Protocol** to **TCP** and select **Publish**.
+3. Open Hercules and select the **TCP Client** tab.
+4. Enter the following connection details.
+
+   | Field | Description | Example |
+   |---|---|---|
+   | **Module IP** | Enter the reader's IP address. | `192.168.1.100` |
+   | **Port** | Enter the port specified in [Step 2: Configure the TCP Connection](#step-2-configure-the-tcp-connection). | `50007` |
+
+5. Select **Connect**.
+
+   ![Hercules TCP client connection settings](./images/tcp-hercules-received.png)
+
+   <p className="figure-caption"><strong>Figure 4:</strong> TCP connection established in Hercules.</p>
+
+Perform the applicable verification procedure for the configured interface.
+
+| Interface | Verification Procedure |
+|---|---|
+| **Tag Data 1 / Tag Data 2** | [Verify Tag Data Communication](#verify-tag-data-communication) |
+| **Management Events** | [Verify Management Events](#verify-management-events) |
+
+### Verify Tag Data Communication
+
+1. Start RFID inventory from the reader dashboard.
+
+   ![Reader dashboard showing RFID inventory controls](./images/http-post-inventory-dashboard-clear.png)
+
+   <p className="figure-caption"><strong>Figure 5:</strong> RFID inventory controls on the reader dashboard.</p>
+
+2. Present an RFID tag to the antenna.
+3. Verify the received tag observations under **Received/Sent data** in Hercules.
+
+   ![Hercules TCP Client receiving RFID tag observations](./images/tcp-hercules-received.png)
+
+   <p className="figure-caption"><strong>Figure 6:</strong> Tag data received in Hercules.</p>
+
+4. Stop RFID inventory from the reader dashboard.
+
+### Verify Management Events
+
+1. Ensure that a management event, such as a heartbeat, is enabled on the reader.
+2. Verify that the corresponding event is received in Hercules.
+
+After completing the verification, select **Disconnect** in Hercules.
+
+:::note
+Use only non-sensitive test data. Restore and publish the intended endpoint configuration after testing.
+:::
+
+## Configure TCP Server Endpoints Using the API
+
+Use the local REST API or an MQTT command as an alternative to Steps 1–5.
+
+| API | Configuration Method |
+|---|---|
+| **Local REST API** | Send the endpoint configuration directly to the reader using [`PUT /cloud/cloudConfig`](https://zebra-stage.github.io/dcs/rfid/fxr-api-docs/rest/docs/swagger.html#/System/setImportcloudconfig). |
+| **MQTT** | Publish [`set_importCloudConfig`](https://zebra-stage.github.io/dcs/rfid/fxr-api-docs/mqtt/docs/#op-set_importCloudConfig) with the endpoint configuration to the Management command topic. |
+
+:::note
+To configure endpoints using MQTT, the reader's **Management** interface must already be connected to an MQTT broker. For configuration instructions, see [How do I connect to an MQTT broker?](./connect-to-an-mqtt-broker.mdx).
+:::
+
+Refer to the TCP Server endpoint example in the API reference for the request format. After applying the configuration, follow [Step 6: Verify TCP Communication](#step-6-verify-tcp-communication) to verify data delivery.

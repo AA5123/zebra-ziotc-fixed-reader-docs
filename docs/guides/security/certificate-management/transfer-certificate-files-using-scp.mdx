@@ -3,11 +3,42 @@ id: transfer-certificate-files-using-scp
 title: "Transfer Certificate Files Using SCP"
 sidebar_label: "Transfer Certificate Files Using SCP"
 sidebar_position: 4
-description: "Find guidance for transferring certificate files using SCP."
-sidebar_custom_props: { emoji: "🛠", card: "Find guidance for transferring certificate files using SCP." }
+description: "Transfer individual certificate and private key files to the reader."
+sidebar_custom_props: { emoji: "🛠", card: "Transfer individual certificate and private key files to the reader." }
 doc_type: how-to
 page_meta:
   - "Audience: Administrators and integrators"
 ---
 
-This topic is being prepared.
+Transfer individual certificate and private key files from a computer to the reader using Secure Copy Protocol (SCP). Use this method when the endpoint is configured using certificate file paths.
+
+## Before you begin
+
+- Confirm that the reader supports authorized SSH/SCP access.
+- Obtain the required certificate and private key files.
+- Identify a supported writable directory that the endpoint can access.
+
+## File transfer workflow
+
+![SCP transfers certificate and private key files from a computer to a supported directory on the reader](./images/certificate-scp-transfer.svg)
+
+<p className="figure-caption"><strong>Figure 1:</strong> Transfer individual certificate files to the reader. File names and the destination directory are examples.</p>
+
+1. **Prepare the certificate files** — Identify the files required for the endpoint.
+2. **Obtain the reader IP address** — Confirm that the computer can reach the reader.
+3. **Establish authorized SSH/SCP access** — Use the approved account and verify the SSH host identity.
+4. **Transfer the certificate files** — Copy the required files to the supported reader directory.
+5. **Verify the transferred files** — Confirm file existence and restrict access to private keys.
+6. **Record the absolute paths** — Use these paths during endpoint configuration.
+
+### Example command
+
+```bash
+scp client.pem username@reader-ip:/apps/certs/
+```
+
+The account, reader address and directory are placeholders. Transfer the other required files in the same manner using actual supported locations. Confirm permissions allow the endpoint service to read the files securely.
+
+## Next step
+
+See [Configure Certificates](../../connect-the-reader/configure-certificates.mdx) to enter the file paths for the endpoint.

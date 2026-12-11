@@ -3,12 +3,18 @@ id: index
 title: "Certificate Management"
 sidebar_label: "Certificate Management"
 sidebar_position: 2
-description: "Find topics for installing and managing reader certificates."
-sidebar_custom_props: { emoji: "🔒", card: "Find topics for installing and managing reader certificates." }
+description: "Certificate management involves obtaining, installing, storing and managing the certificates required for secure communication."
+sidebar_custom_props: { emoji: "🔒", card: "Certificate management involves obtaining, installing, storing and managing the certificates required for secure communication." }
 ---
 
-Use these topics to find information about reader certificates and trusted certificate authorities.
+Security features help protect communication between the Zebra RFID reader and external systems. Certificate-based authentication and encrypted connections help establish trust and protect data transmitted over a network.
 
-## In This Section
+Certificate management involves obtaining, installing, storing and managing the certificates required for secure communication. Depending on the endpoint, certificates can be installed in the reader’s certificate store or transferred as individual files.
 
-<HubCards />
+## Chapter contents
+
+| Topic | Description |
+| --- | --- |
+| [Understanding Certificates](./certificate-overview.mdx) | Certificate types, reader roles, authentication methods, formats, trust and endpoint requirements. |
+| [Install Certificates Using PFX](./install-certificates-using-pfx.mdx) | Install certificates and private keys using a PFX package. |
+| [Transfer Certificate Files Using SCP](./transfer-certificate-files-using-scp.mdx) | Transfer individual certificate and private key files to the reader. |
