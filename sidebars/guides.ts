@@ -249,7 +249,6 @@ const sidebars = {
       link: { type: 'doc', id: 'guides/security/index' },
       items: [
         'guides/security/security-overview',
-        'guides/security/install-and-manage-certificates',
         {
           type: 'category',
           label: 'Certificate Management',
